@@ -154,6 +154,7 @@ button { color: inherit; font: inherit; }
 }
 .hero-edition span { color: var(--color-muted); }
 .hero-visual {
+  --hero-art-ratio: 1 / 1;
   position: relative;
   z-index: 1;
   width: min(32vw, 475px);
@@ -163,7 +164,10 @@ button { color: inherit; font: inherit; }
 }
 .hero-mat {
   position: absolute;
-  inset: -7% 7% 12% -8%;
+  top: -5%;
+  left: -7%;
+  width: 100%;
+  aspect-ratio: var(--hero-art-ratio);
   transform: rotate(-4.5deg);
   background: var(--color-cream);
 }
@@ -185,8 +189,8 @@ button { color: inherit; font: inherit; }
 }
 .hero-art img {
   width: 100%;
-  aspect-ratio: 4 / 5.15;
-  object-fit: cover;
+  aspect-ratio: var(--hero-art-ratio);
+  object-fit: contain;
   box-shadow: 0 28px 70px rgba(48, 35, 39, .1);
 }
 .hero-art figcaption {
@@ -445,6 +449,18 @@ button { color: inherit; font: inherit; }
 .work-card.size-small img { aspect-ratio: 1 / 1.08; }
 .work-card.size-tall img { aspect-ratio: 4 / 5.15; }
 .work-card.size-wide img { aspect-ratio: 16 / 9.8; }
+
+/* Match these two square originals at every breakpoint. */
+.work-card .work-image-wrap img:is([src="images/works-01.jpg"], [src="images/works-02.jpg"]) {
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .work-card.size-wide:has(img[src="images/works-02.jpg"]) {
+    width: clamp(260px, 32vw, 420px);
+  }
+}
 .work-number {
   display: block;
   margin-bottom: 10px;
@@ -793,7 +809,6 @@ button { color: inherit; font: inherit; }
     align-self: center;
     margin: 40px auto 0;
   }
-  .hero-art img { aspect-ratio: 4 / 4.5; }
   .hero-index { right: -7%; }
   .scroll-cue { bottom: 26px; }
 
