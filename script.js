@@ -43,32 +43,44 @@ const works = [
     title: "展覧会のDM1",
     image: "images/works-05.png",
     alt: "四季の佐賀の風景を窓越しに並べた、横長の写真展DM",
+    intent: "授業の一環で、架空の写真展のDMを制作しました。「佐賀の昼、だいたい合成」というタイトルをもとに、4つの窓それぞれに佐賀の四季が同時に並ぶ、現実ではありえない風景を表現しました。",
     size: "wide",
-    category: "Exhibition DM",
+    category: "DM",
+    year: "2026",
+    tools: ["Photoshop", "Illustrator"],
     fitArtwork: true
   },
   {
     title: "展覧会のDM2",
     image: "images/works-08.png",
     alt: "青空に田んぼの質感をまとった球体と立方体が浮かぶ、縦長の写真展DM",
+    intent: "「展覧会のDM1」と同じ授業で制作した別バージョンです。佐賀の象徴ともいえるのどかな田んぼを球体や立方体に見立て、真昼の青空に浮かべました。より現実からかけ離れた風景にすることで、ひと目で印象に残るデザインを目指しました。",
     size: "tall",
     category: "Exhibition DM",
+    year: "2026",
+    tools: ["Photoshop", "Illustrator"],
     fitArtwork: true
   },
   {
     title: "らぁめん ひぜん1",
     image: "images/works-06.png",
     alt: "明るい背景に赤いNEW OPENの文字とラーメンの写真を配した開店告知ポスター",
+    intent: "授業の一環で、架空のラーメン店のオープンチラシを制作しました。コンセプトは「シンプルだけど、しっかりうまい」。新しくオープンする店で昔ながらの豚骨ラーメンを提供するという設定をもとに、昔ながらの雰囲気と新しさが融合したデザインを目指しました。",
     size: "tall",
     category: "Poster Design",
+    year: "2026",
+    tools: ["Photoshop", "Illustrator"],
     fitArtwork: true
   },
   {
     title: "らぁめん ひぜん2",
     image: "images/works-07.png",
     alt: "黒い背景に湯気の立つラーメンと大きな白いOPENの文字を配した開店告知ポスター",
+    intent: "「らぁめん ひぜん1」と同じ授業で制作した別バージョンです。1案目よりもすっきりとシンプルな構成にし、黒を基調とすることで高級感を表現しました。",
     size: "tall",
     category: "Poster Design",
+    year: "2026",
+    tools: ["Photoshop", "Illustrator"],
     fitArtwork: true
   },
   {
@@ -78,6 +90,7 @@ const works = [
     intent: "キーボードとマウスを駆使してリズムに乗る、自主制作の音楽ゲームです。プレイにはキーボードとマウスを使います。",
     size: "wide",
     category: "Game Design",
+    tools: ["Claude", "Codex"],
     fitArtwork: true,
     playUrl: "https://nanokananoka.github.io/NEON-DUAL-BEAT/"
   }
