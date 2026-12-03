@@ -70,6 +70,16 @@ const works = [
     size: "tall",
     category: "Poster Design",
     fitArtwork: true
+  },
+  {
+    title: "NEON DUAL BEAT",
+    image: "images/works-09.png",
+    alt: "ネオン色の4本のキーレーンと円形のターゲットが並ぶNEON DUAL BEATのプレイ画面",
+    intent: "キーボードとマウスを駆使してリズムに乗る、自主制作の音楽ゲームです。プレイにはキーボードとマウスを使います。",
+    size: "wide",
+    category: "Game Design",
+    fitArtwork: true,
+    playUrl: "https://nanokananoka.github.io/NEON-DUAL-BEAT/"
   }
 ];
 
@@ -214,6 +224,7 @@ const modalTitle = document.querySelector("#modal-title");
 const modalMeta = document.querySelector("#modal-meta");
 const modalTools = document.querySelector("#modal-tools");
 const modalIntent = document.querySelector("#modal-intent");
+const modalPlayLink = document.querySelector("#modal-play-link");
 const modalNumber = document.querySelector("#modal-number");
 let lastFocusedElement = null;
 
@@ -244,6 +255,12 @@ function openModal(index) {
   modalTools.closest(".modal-tools").hidden = !modalTools.textContent;
   modalIntent.textContent = work.intent ?? "";
   modalIntent.hidden = !modalIntent.textContent;
+  modalPlayLink.hidden = !work.playUrl;
+  if (work.playUrl) {
+    modalPlayLink.href = work.playUrl;
+  } else {
+    modalPlayLink.removeAttribute("href");
+  }
   modalNumber.textContent = `${String(index + 1).padStart(2, "0")} / ${String(works.length).padStart(2, "0")}`;
   modal.hidden = false;
   document.body.classList.add("is-modal-open");
@@ -271,7 +288,7 @@ document.addEventListener("keydown", (event) => {
 
   if (event.key === "Tab" && !modal.hidden) {
     const focusable = [...modal.querySelectorAll("button, [href], [tabindex]:not([tabindex='-1'])")]
-      .filter((element) => !element.disabled);
+      .filter((element) => !element.disabled && !element.hidden);
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
 

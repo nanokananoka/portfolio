@@ -682,6 +682,20 @@ button { color: inherit; font: inherit; }
   font-size: 12px;
   line-height: 2;
 }
+.modal-play-link:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 22px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-pink);
+  border-radius: 999px;
+  background: var(--color-pink-light);
+  font-size: 14px;
+  font-weight: 500;
+}
+.modal-play-link:hover { border-color: var(--color-text); }
 .modal-number {
   margin: 55px 0 0;
   color: var(--color-muted);
